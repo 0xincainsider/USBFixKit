@@ -1,0 +1,89 @@
+# ForensicUSB Configuration
+# This is the default configuration file. Copy to /etc/forensicUSB/ to customize.
+
+# General settings
+general:
+  # Output format: text, json
+  output_format: text
+  # Enable color output
+  color: true
+  # Temporary directory for operations
+  temp_dir: /tmp/forensicUSB
+  # Maximum retry count for operations
+  max_retries: 3
+  # Timeout in seconds for operations
+  timeout_seconds: 300
+
+# Logging configuration
+logging:
+  # Log level: debug, info, warn, error, silent
+  level: info
+  # Log file path (empty for stderr only)
+  file: ""
+  # Max log file size in MB before rotation
+  max_size_mb: 10
+  # Max log file age in days
+  max_age_days: 30
+
+# Plugin system configuration
+plugins:
+  # Enable plugin loading
+  enabled: true
+  # Plugin directories to scan
+  directories:
+    - /etc/forensicUSB/plugins
+    - ./plugins
+  # Allowed plugins (empty = all allowed)
+  allowed: []
+  # Denied plugins
+  denied: []
+
+# Recovery operation defaults
+recovery:
+  # Default output directory for recovered files
+  output_dir: ./recovered_data
+  # Preserve directory structure when recovering
+  preserve_structure: true
+  # Max file size to recover (0 = no limit)
+  max_file_size: 0
+  # File type filters (empty = all types)
+  file_type_filters: []
+
+# Imaging operation defaults
+imaging:
+  # Compression: none, gzip, xz
+  compression: none
+  # Block size for reading (bytes)
+  block_size: 1048576
+  # Verify image after creation
+  verify: false
+  # Create checksum file
+  checksum: true
+  # Checksum algorithm: sha256, md5
+  checksum_algo: sha256
+  # Split image into chunks (bytes, 0 = no split)
+  split_size: 0
+  # Number of retries for read errors
+  read_retries: 3
+
+# External tool paths (auto-detected by default)
+tools:
+  testdisk: ""
+  photorec: ""
+  ddrescue: ""
+  fsck: ""
+  fdisk: ""
+  smartctl: ""
+  lsblk: ""
+  blkid: ""
+
+# Safety settings
+safety:
+  # Require confirmation before destructive operations
+  require_confirmation: true
+  # Create backup before repair operations
+  backup_before_repair: true
+  # Max image size before warning (32GB)
+  max_image_size_warning: 34359738368
+  # Enable safe mode (read-only by default)
+  safe_mode: true

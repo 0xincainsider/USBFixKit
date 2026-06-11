@@ -1,0 +1,49 @@
+# ForensicUSB .gitignore
+
+# Build output
+build/
+*.exe
+*.so
+
+# Binary
+forensicUSB
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Tests
+coverage.out
+coverage.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# ForensicUSB data
+/tmp/forensicUSB/
+/mnt/forensicUSB/
+
+# Recovery output
+recovered_data/
+
+# Reports
+reports/*.json
+
+# Logs
+*.log
+/var/log/forensicUSB/
+
+# Config override
+forensicUSB.yaml
+!configs/forensicUSB.yaml
+
+# Dependency cache
+vendor/
+
+# Environment
+.env
+.env.local
